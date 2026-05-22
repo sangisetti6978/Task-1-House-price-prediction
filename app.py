@@ -823,6 +823,22 @@ def main_page():
             - **Features Used**: 4 key property attributes
             </div>
             """, unsafe_allow_html=True)
+            
+            st.markdown("<br><h3 style='color: #84fab0; margin-top: 30px;'>📊 Training Visualizations</h3>", unsafe_allow_html=True)
+            
+            # Display correlation heatmap
+            st.markdown("<h4 style='color: #8fd3f4;'>Feature Correlation Heatmap</h4>", unsafe_allow_html=True)
+            st.markdown("<p style='color: rgba(255,255,255,0.7); font-size: 13px;'>Shows how different property features relate to each other and to the sale price</p>", unsafe_allow_html=True)
+            if os.path.exists('images/correlation.png'):
+                st.image('images/correlation.png', use_container_width=True, caption='Correlation Analysis of Property Features')
+            
+            st.markdown("<br>", unsafe_allow_html=True)
+            
+            # Display actual vs predicted plot
+            st.markdown("<h4 style='color: #8fd3f4;'>Model Performance & Feature Importance</h4>", unsafe_allow_html=True)
+            st.markdown("<p style='color: rgba(255,255,255,0.7); font-size: 13px;'>Left: Actual vs Predicted prices showing model accuracy | Right: Feature importance indicating impact of each feature</p>", unsafe_allow_html=True)
+            if os.path.exists('images/actual_vs_predicted.png'):
+                st.image('images/actual_vs_predicted.png', use_container_width=True, caption='Model Predictions & Feature Importance Analysis')
     
     with tab2:
         st.markdown("""
